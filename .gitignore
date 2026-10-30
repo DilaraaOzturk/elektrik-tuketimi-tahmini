@@ -1,0 +1,11 @@
+# Veri seti (133 MB, GitHub sınırı 100 MB) -> repoya konmaz
+data/*
+!data/.gitkeep
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
