@@ -1,0 +1,16 @@
+senaryo,yöntem,MAE,RMSE,MAPE %
+Saatlik – 1 saat sonrası (h1),Naive,0.406,0.617,45.286
+Saatlik – 1 saat sonrası (h1),Mevsimsel naive,0.577,0.833,75.572
+Saatlik – 1 saat sonrası (h1),Random Forest,0.323,0.472,39.853
+Saatlik – 1 saat sonrası (h1),Gradient Boosting,0.321,0.467,38.901
+Saatlik – 1 gün sonrası (h24),Naive,0.557,0.824,69.309
+Saatlik – 1 gün sonrası (h24),Mevsimsel naive,0.579,0.835,75.9
+Saatlik – 1 gün sonrası (h24),Random Forest,0.453,0.614,65.422
+Saatlik – 1 gün sonrası (h24),Gradient Boosting,0.447,0.61,62.854
+Saatlik – 1 hafta sonrası (h168),Naive,0.575,0.83,76.455
+Saatlik – 1 hafta sonrası (h168),Random Forest,0.47,0.627,70.968
+Saatlik – 1 hafta sonrası (h168),Gradient Boosting,0.463,0.62,68.483
+Günlük – 1 gün sonrası,Naive,0.218,0.302,21.267
+Günlük – 1 gün sonrası,Mevsimsel naive,0.254,0.342,27.808
+Günlük – 1 gün sonrası,Random Forest,0.18,0.241,20.158
+Günlük – 1 gün sonrası,Gradient Boosting,0.195,0.263,21.164

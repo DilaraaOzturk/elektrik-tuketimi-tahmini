@@ -6,3 +6,4 @@ scipy
 statsmodels
 jupyter
 nbformat
+scikit-learn #new 
