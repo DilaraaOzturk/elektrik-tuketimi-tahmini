@@ -3,10 +3,10 @@ Kayıt sayısı,"2,075,259"
 Dönem,16.12.2006 – 26.11.2010
 Kayıp ölçüm oranı,"%1.25  (25,979 dk, 71 blok)"
 En uzun kayıp blok,"7,226 dk (~5.0 gün)"
-GAP çarpıklığı (dakikalık / saatlik / günlük),1.79 / 1.30 / 0.57
+GAP çarpıklığı (dakikalık / saatlik / günlük),1.79 / 1.30 / 0.56
 Box-Cox λ (saatlik GAP),-0.04
 Normal dağılıma uyan seri,0 / 18
-STL mevsimsellik gücü (saatlik / günlük / aylık),0.36 / 0.29 / 0.88
+STL mevsimsellik gücü (saatlik / günlük / aylık),0.36 / 0.30 / 0.88
 ACF: lag-24 saat / lag-168 saat,0.43 / 0.45
 Saatlik GAP – IQR üst aykırı oranı,%2.1
 "|r|(GAP, GI) saatlik Pearson",0.999
