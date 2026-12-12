@@ -6,4 +6,21 @@ scipy
 statsmodels
 jupyter
 nbformat
-scikit-learn #new 
+scikit-learn #new pandas
+numpy
+matplotlib
+seaborn
+scipy
+statsmodels
+scikit-learn
+jupyter
+nbformat
+nbconvert
+nbclient
+ipython
+ipykernel
+threadpoolctl
+joblib
+holidays
+requests
+optuna==4.5.0

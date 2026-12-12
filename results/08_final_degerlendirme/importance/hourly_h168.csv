@@ -1,0 +1,16 @@
+scenario,model,variant,feature,MAE_increase,std,n
+hourly_h168,Gradient Boosting,no_other_sensors,hour_sin,0.1226377108537565,0.0015066342258988651,1000
+hourly_h168,Gradient Boosting,no_other_sensors,hour_cos,0.10146767768272756,0.011671035196324005,1000
+hourly_h168,Gradient Boosting,no_other_sensors,month_cos,0.049411753028444416,0.004254160248560232,1000
+hourly_h168,Gradient Boosting,no_other_sensors,GI_lag168,0.04373141503687326,0.0014004386942467217,1000
+hourly_h168,Gradient Boosting,no_other_sensors,dow_sin,0.014073001290723827,0.0009502571713945892,1000
+hourly_h168,Gradient Boosting,no_other_sensors,GAP_roll168_mean,0.006773008234786326,0.002212498018502647,1000
+hourly_h168,Gradient Boosting,no_other_sensors,GAP_lag169,0.004804482161879546,0.0020050073270888764,1000
+hourly_h168,Gradient Boosting,no_other_sensors,GAP_roll24_mean,0.003141573983215795,0.0005460309634512077,1000
+hourly_h168,Gradient Boosting,no_other_sensors,GAP_lag168,0.0029067775701563194,0.001244539704045462,1000
+hourly_h168,Gradient Boosting,no_other_sensors,GAP_lag170,0.0009629231568307565,0.0002702536598462976,1000
+hourly_h168,Gradient Boosting,no_other_sensors,season,0.000338901755236339,7.22681049936325e-05,1000
+hourly_h168,Gradient Boosting,no_other_sensors,is_weekend,0.00011660365060082538,6.10921293610373e-05,1000
+hourly_h168,Gradient Boosting,no_other_sensors,dow_cos,-0.0004888319042415934,0.0005678061603119015,1000
+hourly_h168,Gradient Boosting,no_other_sensors,GAP_roll24_std,-0.0007013248081163733,0.000814699148221439,1000
+hourly_h168,Gradient Boosting,no_other_sensors,month_sin,-0.0010640723086873989,0.0006843195236914675,1000

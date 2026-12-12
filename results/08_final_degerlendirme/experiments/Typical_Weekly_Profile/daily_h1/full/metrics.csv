@@ -1,0 +1,2 @@
+scenario,model,variant,n,train_n,mase_scale,MAE,RMSE,MAPE %,MASE,MAPE_n,profile_fallback
+daily_h1,Typical Weekly Profile,full,258,943,0.28896393596986814,0.24229900516795866,0.3098875719155689,30.625789655862462,0.8385094989612285,258,0

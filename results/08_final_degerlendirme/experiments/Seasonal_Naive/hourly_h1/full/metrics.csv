@@ -1,0 +1,2 @@
+scenario,model,variant,n,train_n,mase_scale,MAE,RMSE,MAPE %,MASE,MAPE_n,profile_fallback
+hourly_h1,Seasonal Naive,full,6950,26024,0.6361287332053743,0.5773125294964029,0.8330035004621451,75.57168449397467,0.9075404070924389,6950,0
