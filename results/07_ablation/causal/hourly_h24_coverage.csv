@@ -1,0 +1,6 @@
+scenario,fold,original_train_n,common_train_n,original_val_n,common_val_n
+hourly_h24,1,4136,4125,4410,4401
+hourly_h24,2,8546,8526,4413,4407
+hourly_h24,3,12959,12933,4411,4403
+hourly_h24,4,17370,17336,4164,4156
+hourly_h24,5,21534,21492,4398,4392

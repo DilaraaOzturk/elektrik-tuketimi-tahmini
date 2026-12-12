@@ -1,0 +1,1 @@
+{"data_hash": "98c41dc8de4f29acd5021ee11fda20cb23dbaf9be6ca661970e5882441a0daf0", "params": {"l2_regularization": 0.1, "learning_rate": 0.02, "max_depth": 8, "max_iter": 300, "max_leaf_nodes": 31, "min_samples_leaf": 80}, "reference_hash": "20a32b1cbfe31cd61fa6d4da579e42bb9b151a4a5b506b21986bd7b35e6ea2b6", "source_run": "Karma"}

@@ -1,4 +1,4 @@
-# Veri seti (133 MB, GitHub sınırı 100 MB) -> repoya konmaz
+# Veri seti - repoya konmaz
 data/*
 !data/.gitkeep
 
@@ -9,3 +9,6 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+# Large ablation prediction file
+results/07_ablation/ozet/cv_predictions.csv

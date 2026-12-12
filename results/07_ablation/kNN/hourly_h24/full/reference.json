@@ -1,0 +1,1 @@
+{"data_hash": "a2f79a317bd8b3e80c7ae498dbc5a6d027e635a4dfa055f4610e620e32214687", "params": {"model__metric": "manhattan", "model__n_neighbors": 75, "model__weights": "distance"}, "reference_hash": "12a1a0fecee5e3ed36d2bb54aed8bf2cd23d2ffaecf02cf5020a9d7f7d501821", "source_run": "Karma"}

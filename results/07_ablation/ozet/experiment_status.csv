@@ -1,0 +1,67 @@
+scenario,model,variant,status
+daily_h1,Random Forest,no_calendar,complete
+daily_h1,Random Forest,no_gap_lags,complete
+daily_h1,Random Forest,no_gi_lags,complete
+daily_h1,Random Forest,no_gap_gi_lags,complete
+daily_h1,Random Forest,no_rolling,complete
+daily_h1,Random Forest,no_other_sensors,complete
+daily_h1,Random Forest,no_gap_gi_history,complete
+daily_h1,Random Forest,calendar_only,complete
+daily_h1,Gradient Boosting,no_calendar,complete
+daily_h1,Gradient Boosting,no_gap_lags,complete
+daily_h1,Gradient Boosting,no_gi_lags,complete
+daily_h1,Gradient Boosting,no_gap_gi_lags,complete
+daily_h1,Gradient Boosting,no_rolling,complete
+daily_h1,Gradient Boosting,no_other_sensors,complete
+daily_h1,Gradient Boosting,no_gap_gi_history,complete
+daily_h1,Gradient Boosting,calendar_only,complete
+hourly_h1,Gradient Boosting,no_calendar,complete
+hourly_h1,Gradient Boosting,no_gap_lags,complete
+hourly_h1,Gradient Boosting,no_gi_lags,complete
+hourly_h1,Gradient Boosting,no_gap_gi_lags,complete
+hourly_h1,Gradient Boosting,no_rolling,complete
+hourly_h1,Gradient Boosting,no_other_sensors,complete
+hourly_h1,Gradient Boosting,no_gap_gi_history,complete
+hourly_h1,Gradient Boosting,calendar_only,complete
+hourly_h1,Random Forest,no_calendar,complete
+hourly_h1,Random Forest,no_gap_lags,complete
+hourly_h1,Random Forest,no_gi_lags,complete
+hourly_h1,Random Forest,no_gap_gi_lags,complete
+hourly_h1,Random Forest,no_rolling,complete
+hourly_h1,Random Forest,no_other_sensors,complete
+hourly_h1,Random Forest,no_gap_gi_history,complete
+hourly_h1,Random Forest,calendar_only,complete
+hourly_h24,k-NN,no_calendar,complete
+hourly_h24,k-NN,no_gap_lags,complete
+hourly_h24,k-NN,no_gi_lags,complete
+hourly_h24,k-NN,no_gap_gi_lags,complete
+hourly_h24,k-NN,no_rolling,complete
+hourly_h24,k-NN,no_other_sensors,complete
+hourly_h24,k-NN,no_gap_gi_history,complete
+hourly_h24,k-NN,calendar_only,complete
+hourly_h24,k-NN,no_scaling,complete
+hourly_h24,Random Forest,no_calendar,complete
+hourly_h24,Random Forest,no_gap_lags,complete
+hourly_h24,Random Forest,no_gi_lags,complete
+hourly_h24,Random Forest,no_gap_gi_lags,complete
+hourly_h24,Random Forest,no_rolling,complete
+hourly_h24,Random Forest,no_other_sensors,complete
+hourly_h24,Random Forest,no_gap_gi_history,complete
+hourly_h24,Random Forest,calendar_only,complete
+hourly_h168,Gradient Boosting,no_calendar,complete
+hourly_h168,Gradient Boosting,no_gap_lags,complete
+hourly_h168,Gradient Boosting,no_gi_lags,complete
+hourly_h168,Gradient Boosting,no_gap_gi_lags,complete
+hourly_h168,Gradient Boosting,no_rolling,complete
+hourly_h168,Gradient Boosting,no_other_sensors,complete
+hourly_h168,Gradient Boosting,no_gap_gi_history,complete
+hourly_h168,Gradient Boosting,calendar_only,complete
+hourly_h168,k-NN,no_calendar,complete
+hourly_h168,k-NN,no_gap_lags,complete
+hourly_h168,k-NN,no_gi_lags,complete
+hourly_h168,k-NN,no_gap_gi_lags,complete
+hourly_h168,k-NN,no_rolling,complete
+hourly_h168,k-NN,no_other_sensors,complete
+hourly_h168,k-NN,no_gap_gi_history,complete
+hourly_h168,k-NN,calendar_only,complete
+hourly_h168,k-NN,no_scaling,complete
