@@ -1,0 +1,1 @@
+{"model__metric": "manhattan", "model__n_neighbors": 45, "model__weights": "distance"}
