@@ -88,9 +88,9 @@ Bu çalışma günlüğü, GitHub commit geçmişinin yanı sıra yerel gelişti
 - [x] Kayıtlı 49 deneyin metrikleri doğrulandı.
 - [x] İlk üç notebook otomatik olarak yeniden çalıştırıldı.
 - [x] 04 notebook'undaki dosya çakışması giderildi ve notebook yeniden çalıştırıldı.
-- [ ] Tam otomatik deney zincirinin yürütülmesi tamamlanacak.
-- [ ] Yeniden üretilen sonuçlar orijinal deney metrikleriyle karşılaştırılacak.
-- [ ] Tekrarlanabilirlik bulguları final raporuna eklenecek.
+- [x] Tam otomatik deney zincirinin yürütülmesi tamamlanacak.
+- [x] Yeniden üretilen sonuçlar orijinal deney metrikleriyle karşılaştırılacak.
+- [x] Tekrarlanabilirlik bulguları final raporuna eklenecek.
 
 ## Genel Değerlendirme
 
