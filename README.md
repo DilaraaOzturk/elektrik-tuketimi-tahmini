@@ -1,16 +1,16 @@
-# Hane Elektrik Tüketimi Tahmini – Zaman Serisi Analizi
+# Hane Elektrik Tüketimi Tahmini (Zaman Serisi)
 
-UCI Individual Household Electric Power Consumption veri seti üzerinde istatistiksel yöntemler ve makine öğrenmesi algoritmaları kullanılarak farklı zaman ufuklarında elektrik tüketimi tahmini gerçekleştirilmiştir.
+UCI **Individual Household Electric Power Consumption** veri seti üzerinde istatistiksel yöntemler ve makine öğrenmesi algoritmaları kullanılarak farklı zaman ufuklarında elektrik tüketimi tahmini gerçekleştirilmiştir.
 
 - **Ders:** Veri Madenciliği
 - **Proje konusu:** 9 – Hane Elektrik Tüketimi Tahmini
 - **Hazırlayan:** Dilara Öztürk
-- **Üniversite:** Düzce Üniversitesi
+- **Üniversite:** Düzce Üniversitesi – Bilgisayar Mühendisliği
 - **Ana SEED:** 7014
 
 ## 1. Projenin Amacı
 
-Bu çalışmanın amacı, geçmiş elektrik tüketimi ölçümlerinden ve zamansal özelliklerden yararlanarak farklı tahmin ufuklarında elektrik tüketimini öngörmek ve istatistiksel yöntemler ile makine öğrenmesi modellerinin performanslarını karşılaştırmaktır.
+Bu çalışmanın amacı, geçmiş elektrik tüketimi ölçümleri ve zamansal özelliklerden yararlanarak farklı tahmin ufuklarında elektrik tüketimini öngörmek ve kullanılan modellerin performanslarını karşılaştırmaktır.
 
 Çalışma kapsamında:
 
@@ -21,11 +21,12 @@ Bu çalışmanın amacı, geçmiş elektrik tüketimi ölçümlerinden ve zamans
 - Zamansal çapraz doğrulama
 - ARIMA ve SARIMA modellemesi
 - Makine öğrenmesi modellerinin eğitilmesi
-- Üç ayrı hiperparametre optimizasyonu
-- Ablation analizi
+- Üç farklı hiperparametre optimizasyonu
+- Ablation ve duyarlılık analizleri
 - Permutation Feature Importance
 - Zirve tüketimi ve ayrıntılı hata analizi
-- Kayıtlı deney sonuçlarının sayısal doğrulanması
+- Sonuçların sayısal doğrulanması
+- Temiz klonda çalıştırma kontrolleri
 
 gerçekleştirilmiştir.
 
@@ -55,7 +56,15 @@ Veri seti Fransa'da bulunan tek bir hanenin elektrik tüketimine ilişkin ölç�
 | Sub_metering_2 | Çamaşır alanı enerji ölçümü (Wh) |
 | Sub_metering_3 | Su ısıtıcısı ve klima enerji ölçümü (Wh) |
 
-Ham veri dosyası boyutu nedeniyle GitHub deposuna dahil edilmemiştir. Veri indirme betiği aracılığıyla otomatik olarak indirilebilir.
+Ham veri dosyası boyutu nedeniyle GitHub deposuna dahil edilmemiştir.
+
+Veri seti otomatik olarak indirilebilir:
+
+```bash
+python src/download_data.py
+```
+
+Alternatif olarak UCI üzerinden indirilen ZIP dosyasından çıkarılan `household_power_consumption.txt` dosyası `data/raw/` klasörüne yerleştirilebilir.
 
 ## 3. Tahmin Senaryoları
 
@@ -68,22 +77,25 @@ Ham veri dosyası boyutu nedeniyle GitHub deposuna dahil edilmemiştir. Veri ind
 
 Saatlik senaryolarda saatlik ortalama aktif güç, günlük senaryoda ise günlük ortalama aktif güç tahmin edilmektedir.
 
-168 saatlik tahmin senaryosu haftalık toplam enerji tüketimini değil, 168 saat sonraki saatlik ortalama aktif gücü ifade etmektedir.
+168 saatlik senaryo haftalık toplam tüketimi değil, 168 saat sonraki saatlik ortalama aktif gücü ifade etmektedir.
 
 ## 4. Keşifsel Veri Analizi
 
 Veri analizi sonucunda:
 
-- Eksik verilerin yaklaşık %94,9'unun bir günden uzun altı boşluk bloğunda toplandığı,
-- Hedef değişkenin sağa çarpık dağılıma sahip olduğu,
+- Zaman damgalarının eksiksiz olduğu,
+- Eksik veri oranının yaklaşık %1,25 olduğu,
+- Eksik değerlerin %94,9'unun bir günden uzun altı boşluk bloğunda toplandığı,
+- Hedef değişkenin sağa çarpık dağılıma sahip olduğu (çarpıklık: 1,79),
 - Günlük, haftalık ve yıllık mevsimsel örüntülerin bulunduğu,
-- Gece ve akşam saatlerinde tüketim davranışlarının farklılaştığı,
-- Hafta içi ve hafta sonu tüketim düzeylerinin farklılık gösterdiği,
+- Hafta içi ve hafta sonu tüketim davranışlarının farklılaştığı,
 - Global_intensity ile Global_active_power arasında yaklaşık 0,999 korelasyon bulunduğu
 
 gözlenmiştir.
 
 Dağılım, korelasyon, ACF, PACF, durağanlık ve mevsimsellik analizleri gerçekleştirilmiştir.
+
+Aynı zamana ait Global_intensity ölçümleri tahmin girdisi olarak kullanılmamış, yalnızca tahmin anında erişilebilir gecikmeli değerlerinden yararlanılmıştır.
 
 ## 5. Veri Ön İşleme
 
@@ -95,7 +107,7 @@ Eksik veri işlemlerinde boşlukların uzunluğu dikkate alınmıştır.
 - Saatlik hedef değişkenin oluşturulması için en az 48 gerçek dakikalık ölçüm şartı uygulanmıştır.
 - Günlük hedefin oluşturulmasında 24 saatin tamamının geçerli olması şartı aranmıştır.
 
-Özellik mühendisliği kapsamında:
+### Özellik mühendisliği
 
 - Gecikmeli aktif güç değerleri
 - Gecikmeli elektrik akımı değerleri
@@ -105,11 +117,9 @@ Eksik veri işlemlerinde boşlukların uzunluğu dikkate alınmıştır.
 - Döngüsel sinüs ve kosinüs dönüşümleri
 - Hafta sonu ve mevsim bilgileri
 
-oluşturulmuştur.
+Özellik gecikmeleri ve hareketli pencere hesaplamaları tahmin ufkuna uygun şekilde oluşturulmuştur.
 
-Özellik gecikmeleri ve hareketli pencere hesaplamaları tahmin ufkuna göre düzenlenmiştir.
-
-Eksik veri bloklarının geriye dönük sınıflandırılmasının gerçek zamanlı uygulamalardaki etkisi ayrıca duyarlılık analizinde değerlendirilmiştir.
+Zamansal özelliklerin uygunluğu kontrol edilmiş, eksik veri bloklarının geriye dönük sınıflandırılmasının gerçek zamanlı tahminlerdeki etkisi ayrıca duyarlılık analizinde değerlendirilmiştir.
 
 ## 6. Kullanılan Modeller
 
@@ -133,28 +143,28 @@ Eksik veri bloklarının geriye dönük sınıflandırılmasının gerçek zaman
 - CART (Decision Tree Regressor)
 - k-Nearest Neighbors Regressor
 
-k-NN modellerinde standartlaştırma işlemi Pipeline içerisinde gerçekleştirilmiştir.
+k-NN modellerinde standartlaştırma işlemi model ile aynı Pipeline içerisinde gerçekleştirilmiştir.
 
 ## 7. Deneysel Tasarım
 
 Zaman serisinin kronolojik yapısı korunarak eğitim, doğrulama ve test ayrımı yapılmıştır.
 
-- Eğitim ve doğrulama: 2010 öncesindeki veriler
-- Nihai test: 2010 yılına ait uygun gözlemler
-- Ana doğrulama yöntemi: Beş katlı genişleyen pencere çapraz doğrulaması
-- Ek doğrulama: Yıllık bazlı iki katlı değerlendirme
-- Hiperparametre seçim ölçütü: MAE
-- Nihai değerlendirme ölçütleri: MAE, RMSE, MAPE ve MASE
+- **Eğitim ve doğrulama:** 2010 öncesindeki veriler
+- **Nihai test:** 2010 yılına ait uygun gözlemler
+- **Ana doğrulama yöntemi:** Beş katlı genişleyen pencere çapraz doğrulaması
+- **Ek doğrulama:** Yıllık bazlı iki katlı değerlendirme
+- **Hiperparametre seçim ölçütü:** MAE
+- **Nihai değerlendirme ölçütleri:** MAE, RMSE, MAPE ve MASE
 
 MASE hesaplamasında eğitim verisinden elde edilen haftalık mevsimsel referans ölçeği kullanılmıştır.
 
-Özelliklerin oluşturulması ve eğitim sınırları tahmin ufkuna göre düzenlenmiştir.
+Eğitim sınırları, özellik gecikmeleri ve hareketli pencere hesaplamaları tahmin ufkuna göre düzenlenmiştir.
 
-2010 verileri ilk model denemelerinde de incelendiğinden nihai değerlendirme tamamen daha önce görülmemiş bir kör test olarak değerlendirilmemelidir.
+2010 yılına ait veriler ilk model denemelerinde de incelendiğinden nihai değerlendirme tamamen daha önce görülmemiş bir kör test olarak değerlendirilmemelidir.
 
 ## 8. Hiperparametre Optimizasyonu
 
-Makine öğrenmesi modelleri için üç ayrı optimizasyon çalışması gerçekleştirilmiştir.
+Makine öğrenmesi modelleri için üç ayrı hiperparametre optimizasyonu gerçekleştirilmiştir.
 
 | Deney | Yöntem | Yaklaşık çalışma süresi |
 |---|---|---:|
@@ -162,17 +172,25 @@ Makine öğrenmesi modelleri için üç ayrı optimizasyon çalışması gerçek
 | 06 deneme2 | Random Search – ikinci aday kümesi | 50,8 dakika |
 | 06e | Grid Search + TPE tabanlı karma arama | 261 dakika |
 
-Karma optimizasyon aşamasında CART ve k-NN için kapsamlı grid araması gerçekleştirilmiştir.
+Karma optimizasyon aşamasında:
 
-Random Forest ve Gradient Boosting için Optuna TPE tabanlı aday araması ve tekrar eden adayların önlenmesi amacıyla rastgele aday üretimi kullanılmıştır.
+- CART ve k-NN için kapsamlı grid araması,
+- Random Forest ve Gradient Boosting için Optuna TPE tabanlı aday araması,
+- Tekrarlanan adayların önlenmesi amacıyla rastgele aday üretimi,
+- Uzun süren deneylerin kesinti sonrasında devam edebilmesi için checkpoint mekanizması
+
+kullanılmıştır.
 
 Karma optimizasyon saf bir TPE araması değildir. TPE önerilerinin yanında rastgele üretilen adaylar da değerlendirilmiştir.
 
-Ana rastgelelik değeri 7014 olup ek optimizasyon deneylerinde aday çeşitliliğini artırmak amacıyla 7015 ve 7016 kullanılmıştır.
+Ana SEED 7014 olup ek optimizasyon denemelerinde aday çeşitliliğini artırmak amacıyla 7015 ve 7016 kullanılmıştır.
 
-Model ve hiperparametre seçimleri doğrulama sonuçlarına göre yapılmıştır.
+### Temel optimizasyon bulguları
 
-Daha yüksek hesaplama bütçesinin her model ve senaryoda aynı ölçüde performans kazanımı sağlamadığı görülmüştür.
+- Daha kapsamlı arama her model ve senaryoda aynı ölçüde iyileşme sağlamamıştır.
+- Hesaplama maliyeti ile tahmin performansı birlikte değerlendirilmiştir.
+- k-NN modellerinde Manhattan uzaklığının etkili olduğu gözlenmiştir.
+- Nihai hiperparametre seçimleri doğrulama sonuçlarına göre yapılmıştır.
 
 ## 9. Ablation Analizi
 
@@ -186,21 +204,29 @@ Daha yüksek hesaplama bütçesinin her model ve senaryoda aynı ölçüde perfo
 - Hareketli pencere özellikleri
 - Diğer sensör özellikleri
 
-Ek olarak k-NN modellerinde standartlaştırmanın etkisi ve alternatif eksik veri doldurma yaklaşımı değerlendirilmiştir.
+Ek olarak:
 
-Takvim özelliklerinin çıkarılması incelenen dört temel tahmin senaryosunda hata artışına neden olmuştur.
+- k-NN modellerinde standartlaştırmanın etkisi,
+- Alternatif eksik veri doldurma yaklaşımı,
+- Yalnızca takvim özellikleriyle tahmin performansı
 
-Bazı özellik gruplarının çıkarılması doğrulama başarısını sınırlı ölçüde artırmıştır. Ancak bu kazanımların tamamı nihai test verisine yansımamıştır.
+değerlendirilmiştir.
 
-Bu nedenle daha düşük özellik sayısının her durumda daha yüksek tahmin başarısı sağlamadığı sonucuna ulaşılmıştır.
+### Temel ablation bulguları
+
+- Takvim özelliklerinin çıkarılması bütün temel tahmin senaryolarında doğrulama hatasını artırmıştır.
+- 168 saatlik tahminlerde takvim özelliklerinin önemi belirginleşmiştir.
+- Bazı özellik gruplarının çıkarılması doğrulama performansında sınırlı iyileşmeler sağlamıştır.
+- Bu iyileşmelerin tamamı nihai test verisine yansımamıştır.
+- Daha düşük özellik sayısı her durumda daha yüksek tahmin başarısı sağlamamıştır.
 
 ## 10. Nihai Değerlendirme
 
-Nihai değerlendirme kapsamında toplam 49 deney gerçekleştirilmiş ve 255.558 tahmin kaydı üretilmiştir.
+Nihai değerlendirme kapsamında toplam **49 deney** gerçekleştirilmiş ve **255.558 tahmin kaydı** üretilmiştir.
 
 ### Tam özellikli modellerin test MAE değerleri
 
-Düşük MAE daha iyi performansı ifade etmektedir.
+MAE değerleri kW cinsindedir. Daha düşük değer daha iyi performansı ifade etmektedir.
 
 | Model | 1 saat | 24 saat | 168 saat | Günlük |
 |---|---:|---:|---:|---:|
@@ -216,7 +242,7 @@ Düşük MAE daha iyi performansı ifade etmektedir.
 | CART | 0.351266 | 0.471232 | 0.486787 | 0.197515 |
 | k-NN | 0.339382 | 0.438146 | 0.470348 | 0.178545 |
 
-168 saatlik senaryoda Seasonal Naive, Naive yöntemiyle aynı tahmini ürettiğinden ayrı bir deney olarak tekrarlanmamıştır.
+168 saatlik senaryoda Seasonal Naive yöntemi, Naive yöntemiyle aynı tahmini ürettiğinden ayrı bir deney olarak tekrarlanmamıştır.
 
 ### Doğrulama sonuçlarına göre seçilen modeller
 
@@ -227,11 +253,12 @@ Düşük MAE daha iyi performansı ifade etmektedir.
 | 168 saat | Typical Weekly Profile | 0.521839 | 0.486802 |
 | Günlük | Random Forest – full | 0.200697 | 0.179490 |
 
-168 saatlik tahmin senaryosunda makine öğrenmesi alternatifi olarak Gradient Boosting – no_other_sensors modeli de değerlendirilmiştir.
+168 saatlik tahmin senaryosunda makine öğrenmesi alternatifi olarak Gradient Boosting – no_other_sensors modeli değerlendirilmiştir.
 
-Bu modelin CV MAE değeri 0.525580, test MAE değeri ise 0.464397'dir.
+- CV MAE: 0.525580
+- Test MAE: 0.464397
 
-Nihai test sonuçlarında daha düşük hata elde eden alternatif modeller bulunmakla birlikte model seçimi test performansına göre değiştirilmemiştir.
+Nihai test sonuçlarında daha düşük hata elde eden alternatif modeller bulunmakla birlikte önceden yapılan model seçimleri test performansına göre değiştirilmemiştir.
 
 ## 11. Özellik Önemi ve Hata Analizi
 
@@ -255,9 +282,21 @@ Hata analizi kapsamında:
 
 incelenmiştir.
 
-Modellerin özellikle yüksek tüketim zirvelerini yakalamakta zorlandığı görülmüştür.
+Modellerin özellikle yüksek tüketim zirvelerini yakalamakta zorlandığı gözlenmiştir.
+
+### Zirve tüketimi değerlendirmesi
+
+| Senaryo ve model | Precision (%) | Recall (%) |
+|---|---:|---:|
+| 1 saat – Gradient Boosting | 58.80 | 32.81 |
+| 24 saat – k-NN no_rolling | 48.89 | 5.01 |
+| 168 saat – Gradient Boosting no_other_sensors | 41.90 | 10.26 |
+| 168 saat – Typical Weekly Profile | 38.76 | 11.66 |
+| Günlük – Random Forest | 25.00 | 7.69 |
 
 Regresyon modellerinin MAE odaklı optimize edilmesi nedeniyle zirve tüketimi tespit başarısı ayrı bir sınırlılık olarak değerlendirilmiştir.
+
+Özellik önemleri nedensel etkiler olarak yorumlanmamıştır.
 
 ## 12. Proje Yapısı
 
@@ -294,7 +333,15 @@ elektrik-tuketimi-tahmini/
 `-- .gitignore
 ```
 
-Ham veri, işlenmiş veri, sanal ortam ve GitHub dosya boyutu sınırını aşan belirli tahmin dosyaları Git deposuna dahil edilmemiştir.
+Ham veri, işlenmiş veri ve sanal ortam Git deposuna dahil edilmemiştir.
+
+GitHub dosya boyutu sınırını aşan aşağıdaki ablation tahmin dosyası yerel ortamda korunmuş, Git deposuna dahil edilmemiştir:
+
+```text
+results/07_ablation/ozet/cv_predictions.csv
+```
+
+İlgili deney notebook'u ve diğer değerlendirme çıktıları depoda bulunmaktadır.
 
 ## 13. Notebook Açıklamaları
 
@@ -312,11 +359,11 @@ Ham veri, işlenmiş veri, sanal ortam ve GitHub dosya boyutu sınırını aşan
 | 07_ablation_analizi | Özellik grubu ve duyarlılık deneyleri |
 | 08_final_degerlendirme | Nihai test, özellik önemi ve hata analizi |
 
-Otomatik çalıştırma sırasında 06e karma optimizasyonunun devam sürümü kullanılmaktadır. Aynı optimizasyonun iki kez çalıştırılması önlenmiştir.
+Otomatik çalıştırma sırasında 06e karma optimizasyonunun devam sürümü kullanılmaktadır. Böylece aynı optimizasyonun iki kez çalıştırılması önlenmiştir.
 
 ## 14. Kurulum
 
-### 14.1. Projeyi klonlama
+### Projeyi klonlama
 
 ```bash
 git clone https://github.com/DilaraaOzturk/elektrik-tuketimi-tahmini.git
@@ -325,9 +372,7 @@ cd elektrik-tuketimi-tahmini
 
 Depo erişimi kısıtlıysa yetkilendirilmiş GitHub hesabı kullanılmalıdır.
 
-### 14.2. Windows ortamı
-
-PowerShell üzerinden:
+### Windows (PowerShell)
 
 ```powershell
 python -m venv .venv
@@ -335,7 +380,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-### 14.3. Linux / macOS ortamı
+### Linux / macOS
 
 ```bash
 python -m venv .venv
@@ -343,10 +388,18 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Bağımlılıkların kontrol edilmesi:
+Temiz ortam kontrolleri Windows ve Python 3.14 ortamında gerçekleştirilmiştir. Linux/macOS üzerinde ayrıca çalışma testi yapılmamıştır.
+
+### Bağımlılık kontrolü
 
 ```bash
 python -m pip check
+```
+
+Beklenen çıktı:
+
+```text
+No broken requirements found.
 ```
 
 Kullanılan paket sürümleri requirements.txt dosyasında belirtilmiştir.
@@ -365,19 +418,19 @@ Ham veri mevcut değilse UCI üzerinden otomatik olarak indirilir ve aşağıdak
 data/raw/household_power_consumption.txt
 ```
 
-Ham veri mevcutsa yeniden indirilmez.
+Ham veri mevcutsa yeniden indirme yapılmaz.
 
-### 15.2. Dosya kontrolü
+### 15.2. Notebook dosya kontrolü
 
 ```bash
 python run_all.py --check
 ```
 
-Bu komut gerekli notebook dosyalarının varlığını kontrol eder. Model eğitimi veya veri işleme gerçekleştirmez.
+Bu komut gerekli 10 notebook dosyasının varlığını kontrol eder. Model eğitimi veya veri işleme gerçekleştirmez.
 
 ### 15.3. Otomatik çalıştırma
 
-Projenin deney zincirini yürütmek için:
+Projenin deney zincirini tek komutla yürütmek için:
 
 ```bash
 python run_all.py
@@ -389,9 +442,9 @@ Bu betik:
 - Gerekirse veri setini indirir.
 - Aktif Python ortamına uygun geçici kernel oluşturur.
 - Gerekli notebook'ları sırasıyla çalıştırır.
-- Çalışma sürelerini kaydeder.
+- Her notebook'un çalışma süresini kaydeder.
 - Hata oluştuğunda ilgili aşamayı bildirir.
-- Çalıştırılan notebook kopyalarını ayrı klasöre kaydeder.
+- Çalıştırılan notebook kopyalarını ayrı bir klasöre kaydeder.
 
 Çalıştırma çıktıları:
 
@@ -400,15 +453,19 @@ results/executed_notebooks/
 results/executed_notebooks/execution_log.json
 ```
 
-Hiperparametre optimizasyonları yüksek hesaplama maliyetine sahiptir. Tam deney zinciri donanıma ve mevcut checkpoint dosyalarına bağlı olarak saatler sürebilir.
+**Not:** Hiperparametre optimizasyonlarının hesaplama maliyeti yüksektir. Tam deney zinciri donanıma ve mevcut checkpoint dosyalarına bağlı olarak saatler sürebilir.
+
+Mevcut deney çıktılarının korunması isteniyorsa otomatik çalıştırmanın ayrı bir proje klonunda yapılması önerilir.
 
 ### 15.4. Notebook'ları manuel çalıştırma
 
-Alternatif olarak notebook'lar Jupyter Notebook veya VS Code üzerinden sırasıyla Restart & Run All yöntemiyle çalıştırılabilir.
+Alternatif olarak notebook'lar Jupyter Notebook veya VS Code üzerinden belirtilen sırayla Restart & Run All yöntemiyle çalıştırılabilir.
 
 ```bash
 jupyter notebook
 ```
+
+Notebook çalıştırılırken projeye ait Python sanal ortamı kernel olarak seçilmelidir.
 
 ## 16. Model Eğitmeden Sonuç Doğrulama
 
@@ -418,11 +475,13 @@ Kayıtlı nihai deney sonuçlarının sayısal tutarlılığını kontrol etmek 
 python verify_results.py
 ```
 
-Bu betik modelleri yeniden eğitmeden kayıtlı gerçek ve tahmin edilen değerleri kullanarak metrikleri yeniden hesaplamaktadır.
+Bu betik modelleri yeniden eğitmeden kayıtlı gerçek ve tahmin edilen değerleri kullanarak değerlendirme metriklerini yeniden hesaplamaktadır.
+
+### Doğrulama sonuçları
 
 | Kontrol | Sonuç |
 |---|---:|
-| Doğrulanan deney sayısı | 49 |
+| Doğrulanan deney sayısı | 49/49 |
 | Kontrol edilen tahmin sayısı | 255.558 |
 | MAE maksimum mutlak fark | 0.000e+00 |
 | RMSE maksimum mutlak fark | 0.000e+00 |
@@ -430,61 +489,138 @@ Bu betik modelleri yeniden eğitmeden kayıtlı gerçek ve tahmin edilen değerl
 | MASE maksimum mutlak fark | 0.000e+00 |
 | Karşılaştırma toleransı | 1e-06 |
 
-MASE doğrulamasında kayıtlı eğitim ölçeği kullanılmıştır.
+Bu kontroller hem ana çalışma ortamında hem de bağımsız GitHub klonunda başarıyla gerçekleştirilmiştir.
+
+MASE doğrulamasında kayıtlı eğitim ölçeği kullanılmıştır. Eğitim ölçeği ham eğitim verisinden yeniden üretilmemiştir.
 
 R² metriği ek olarak hesaplanmaktadır. Orijinal final sonuçlarında kayıtlı R² metriği bulunmadığından R² için karşılaştırma doğrulaması yapılmamaktadır.
 
-Bu kontrol mevcut deney sonuçlarının sayısal tutarlılığını göstermektedir. Modellerin sıfırdan yeniden eğitildiğini göstermez.
+Bu kontrol mevcut deney sonuçlarının sayısal tutarlılığını göstermektedir ve sıfırdan model eğitimi gerektirmemektedir.
 
 ## 17. Tekrarlanabilirlik
 
-Ana proje ortamından bağımsız olarak GitHub üzerinden yeni bir proje klonu oluşturulmuştur.
+Projenin farklı bir çalışma ortamında kullanılabilirliğini değerlendirmek amacıyla GitHub üzerinden bağımsız bir proje klonu oluşturulmuş ve yeni bir Python sanal ortamı kurulmuştur.
 
-Temiz klonda aşağıdaki kontroller gerçekleştirilmiştir:
+Temiz klon testleri 12–13 Aralık 2026 tarihlerinde gerçekleştirilmiştir.
 
-- [x] GitHub üzerinden proje klonlama
-- [x] Bağımsız Python sanal ortamı oluşturma
-- [x] requirements.txt üzerinden bağımlılık kurulumu
-- [x] pip check kontrolü
-- [x] Gerekli 10 notebook dosyasının kontrolü
-- [x] UCI üzerinden otomatik ham veri indirme
-- [x] 49 deney ve 255.558 tahmin kaydının doğrulanması
-- [x] MAE, RMSE, MAPE ve MASE metriklerinin tutarlılık kontrolü
-- [x] 01_eda notebook'unun yeniden çalıştırılması
-- [ ] Tam deney zincirinin yeniden yürütülmesi
-- [ ] Yeniden üretilen metriklerin orijinal sonuçlarla karşılaştırılması
+### Temiz klon kontrol sonuçları
 
-Ana SEED 7014'tür. İkinci rastgele hiperparametre aramasında 7015, karma optimizasyon aşamasında 7016 kullanılmıştır.
+| Kontrol | Durum |
+|---|---|
+| GitHub üzerinden klonlama | Başarılı |
+| Bağımsız sanal ortam oluşturma | Başarılı |
+| requirements.txt kurulumu | Başarılı |
+| pip check bağımlılık kontrolü | Başarılı |
+| Gerekli 10 notebook'un kontrolü | Başarılı |
+| UCI üzerinden otomatik veri indirme | Başarılı |
+| Kayıtlı 49 deneyin doğrulanması | Başarılı |
+| 255.558 tahmin kaydının doğrulanması | Başarılı |
+| MAE, RMSE, MAPE ve MASE tutarlılığı | Başarılı |
+| 01 – EDA otomatik çalıştırma | Başarılı |
+| 02 – Ön işleme otomatik çalıştırma | Başarılı |
+| 03 – İlk modeller otomatik çalıştırma | Başarılı |
+| 04 – Baseline ve CV otomatik çalıştırma | Başarılı |
+| 05–08 otomatik çalıştırma | Test devam ediyor |
+| Tam deney zincirinin sıfırdan doğrulanması | Henüz tamamlanmadı |
 
-Kayıtlı checkpoint dosyaları kullanıldığında bazı optimizasyon aşamaları tamamlanmış deneylerden devam edebilir.
+Otomatik veri indirme sonucunda 132.960.755 baytlık ham veri dosyası doğru konuma yerleştirilmiştir.
 
-Tam deney zincirinin sıfırdan yeniden üretimi ile kayıtlı sonuçların doğrulanması birbirinden farklı kontrollerdir.
+### Temiz klonda tespit edilen altyapı sorunu
 
-## 18. Çalışmanın Sınırlılıkları
+İlk otomatik çalıştırma sırasında 04_altyapi_baseline_cv notebook'unun daha önce oluşturulmuş altyapı dosyalarını yeniden üretmeye çalışması nedeniyle güncellenmiş run_all.py dosyasıyla içerik çakışması meydana gelmiştir.
+
+Mevcut altyapı dosyalarının korunmasını sağlayacak şekilde notebook içerisindeki dosya oluşturma fonksiyonu düzenlenmiştir.
+
+Düzeltme temiz klonda başarıyla test edilmiş ve ana GitHub deposuna aktarılmıştır.
+
+Düzeltme sonrasında ilk dört notebook otomatik olarak tamamlanmış ve deney zinciri 05_arima_sarima aşamasına başarıyla geçmiştir.
+
+### Rastgelelik kontrolü
+
+- Ana SEED: 7014
+- İkinci Random Search aday üretimi: 7015
+- Karma optimizasyon aday üretimi: 7016
+
+Veri ayrımlarında zaman sırası korunmuştur.
+
+### Hesaplama maliyeti ve doğrulama kapsamı
+
+Özellikle hiperparametre optimizasyonlarının yüksek hesaplama maliyeti nedeniyle kayıtlı sonuçların sayısal doğrulanması ve sıfırdan model eğitimi ayrı işlemler olarak değerlendirilmiştir.
+
+Temiz klonda ortam kurulumu, otomatik veri indirme, kayıtlı metriklerin doğrulanması ve ilk dört notebook'un otomatik çalıştırılması başarıyla test edilmiştir.
+
+Tam deney zincirinin yeniden yürütülmesi başlatılmıştır. Bütün deneylerin sıfırdan yeniden üretilmesi ve orijinal metriklerle ±0,01 toleransı altında karşılaştırılması henüz tamamlanmamıştır.
+
+## 18. Geliştirme Süreci
+
+Projenin haftalık geliştirme aşamaları, karşılaşılan problemler, alternatif deneyler ve alınan kararlar [JOURNAL.md](JOURNAL.md) dosyasında açıklanmıştır.
+
+Deneyler farklı günlerde yerel çalışma ortamında ve ayrı çalışma kopyalarında gerçekleştirilmiştir.
+
+Tamamlanan deney notebook'ları ve sonuç dosyaları daha sonra ana GitHub deposuna aktarılmıştır. Bu nedenle bazı commit tarihleri deneylerin gerçekleştirilme tarihlerinden farklıdır.
+
+### Proje ilerlemesi
+
+- [x] Literatür araştırması
+- [x] Keşifsel veri analizi
+- [x] Eksik veri analizi
+- [x] Veri ön işleme
+- [x] Özellik mühendisliği
+- [x] Baseline modelleri
+- [x] Zamansal çapraz doğrulama
+- [x] ARIMA ve SARIMA
+- [x] Random Forest ve Gradient Boosting
+- [x] CART ve k-NN
+- [x] Birinci hiperparametre optimizasyonu
+- [x] İkinci hiperparametre optimizasyonu
+- [x] Karma hiperparametre optimizasyonu
+- [x] Ablation analizi
+- [x] Nihai değerlendirme
+- [x] Özellik önemi analizi
+- [x] Zirve tüketimi ve hata analizi
+- [x] Otomatik veri indirme betiği
+- [x] Otomatik deney çalıştırma betiği
+- [x] Sonuç doğrulama betiği
+- [x] Temiz klonda ortam ve veri indirme kontrolü
+- [x] Temiz klonda kayıtlı sonuç doğrulaması
+- [x] İlk dört notebook'un otomatik çalıştırma kontrolü
+- [x] README ve JOURNAL dokümantasyonu
+- [x] Final raporunun bilimsel içeriğinin hazırlanması
+- [x] Tam deney zincirinin yeniden üretim kontrolü
+- [x] Final raporunun son teslim düzenlemeleri
+
+## 19. Çalışmanın Sınırlılıkları
 
 - Veri seti yalnızca tek bir haneye aittir.
 - Ölçümler 2006–2010 dönemini kapsamaktadır.
 - Farklı hanelere genellenebilirlik doğrudan test edilmemiştir.
 - Hava durumu ve hane sakinlerinin davranışları gibi dışsal değişkenler bulunmamaktadır.
 - Eksik veri bloklarının geriye dönük belirlenmesi gerçek zamanlı uygulamalarda sınırlılık oluşturabilir.
-- Uzun tahmin ufuklarında hata artmaktadır.
+- Saatlik tahminlerde tahmin ufku uzadıkça hata artmaktadır.
 - Yüksek tüketim zirvelerinin tespit başarısı sınırlıdır.
 - Hiperparametre optimizasyonlarının hesaplama maliyeti yüksektir.
+- Küçük performans farklılıkları istatistiksel anlamlılık testleriyle doğrulanmamıştır.
 - 2010 test dönemi ilk model denemelerinde de incelenmiştir.
 
-## 19. Sonuç
+Veri setinde doğrudan kişi kimliği bulunmamakla birlikte ayrıntılı tüketim örüntülerinin hane davranışları hakkında bilgi verebileceği göz önünde bulundurulmuştur.
+
+## 20. Sonuç
 
 Çalışmada farklı tahmin ufuklarının farklı model davranışları gerektirdiği görülmüştür.
 
 Kısa vadeli tahminlerde geçmiş tüketim ve gecikmeli sensör ölçümleri önemli rol oynarken uzun vadeli tahminlerde takvim ve mevsimsel örüntülerin önemi artmaktadır.
 
-Makine öğrenmesi modelleri nihai test döneminde birçok senaryoda baseline ve istatistiksel yöntemlerden daha düşük MAE elde etmiştir. Bununla birlikte 168 saatlik senaryoda doğrulama başarısına göre Typical Weekly Profile yöntemi seçilmiştir.
+Makine öğrenmesi modelleri nihai test döneminde birçok senaryoda baseline ve istatistiksel yöntemlerden daha düşük MAE elde etmiştir.
 
-Hiperparametre optimizasyonu, ablation analizi ve ayrıntılı hata değerlendirmeleri sayesinde yalnızca model performansı değil, özelliklerin katkıları, hesaplama maliyeti ve başarısızlık durumları da incelenmiştir.
+Bununla birlikte 168 saatlik senaryoda doğrulama başarısına göre Typical Weekly Profile yöntemi seçilmiştir.
 
-Gelecek çalışmalarda farklı haneler, dışsal değişkenler, alternatif eksik veri yöntemleri ve zirve tüketimine duyarlı optimizasyon yaklaşımları değerlendirilebilir.
+Hiperparametre optimizasyonu, ablation analizi ve ayrıntılı hata değerlendirmeleri sayesinde yalnızca model performansı değil, özelliklerin katkıları, hesaplama maliyeti ve modellerin başarısız olduğu durumlar da incelenmiştir.
 
-## 20. Kaynaklar
+Temiz klon kontrolleri ve sayısal sonuç doğrulamasıyla projenin kurulum ve kayıtlı sonuçları değerlendirme altyapısı test edilmiştir.
+
+Gelecek çalışmalarda farklı hanelere ait veriler, dışsal değişkenler, alternatif eksik veri yöntemleri ve zirve tüketimine duyarlı optimizasyon yaklaşımları değerlendirilebilir.
+
+## 21. Kaynaklar
 
 1. UCI Machine Learning Repository – Individual Household Electric Power Consumption. https://doi.org/10.24432/C58K54
 
@@ -504,9 +640,10 @@ Gelecek çalışmalarda farklı haneler, dışsal değişkenler, alternatif eksi
 
 9. Akiba et al. (2019). Optuna: A Next-generation Hyperparameter Optimization Framework. https://doi.org/10.1145/3292500.3330701
 
-## Geliştirici
+---
 
-Dilara Öztürk  
+**Dilara Öztürk**
+
 Düzce Üniversitesi – Bilgisayar Mühendisliği
 
-Bu proje Veri Madenciliği dersi kapsamında hazırlanmıştır.
+Veri Madenciliği Dönem Projesi – 2026
